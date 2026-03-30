@@ -1,0 +1,22 @@
+{
+  "agent_name": "Knowledge Chat Agent",
+  "agent_id": "69ca96f7c89f3e7f4f00579f",
+  "description": "Searches company document knowledge base to answer user questions in a conversational interface. Maintains chat memory for multi-turn context.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "answer": "string",
+    "sources": [
+      "string"
+    ],
+    "confidence": "string"
+  },
+  "example_response": {
+    "answer": "The answer to the user's question based on company documents",
+    "sources": [
+      "sample string"
+    ],
+    "confidence": "Confidence level in the answer"
+  }
+}

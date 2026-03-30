@@ -1,0 +1,20 @@
+{
+  "agent_name": "Chat Summary & Email Agent",
+  "agent_id": "69ca96f8c18ea09901af3e03",
+  "description": "Takes completed chat conversation, generates a concise summary of key questions asked and answers provided, and sends it to the user's email via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string"
+  },
+  "example_response": {
+    "summary": "The generated chat summary",
+    "email_sent": false,
+    "recipient": "Email address the summary was sent to",
+    "subject": "Email subject line used"
+  }
+}

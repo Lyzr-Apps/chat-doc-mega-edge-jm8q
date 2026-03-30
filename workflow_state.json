@@ -1,0 +1,64 @@
+{
+  "agents": [
+    {
+      "agent_id": "69ca96f7c89f3e7f4f00579f",
+      "name": "Knowledge Chat Agent",
+      "type": "independent",
+      "has_knowledge_base": true,
+      "rag_id": "69ca96e258da8006ab0dfb37",
+      "rag_name": "companydocumentsw7fx",
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "69ca96f8c18ea09901af3e03",
+      "name": "Chat Summary & Email Agent",
+      "type": "independent",
+      "has_knowledge_base": false,
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "69ca96e258da8006ab0dfb37",
+      "rag_name": "companydocumentsw7fx",
+      "name": "Company Documents",
+      "linked_agent_id": "69ca96f7c89f3e7f4f00579f"
+    }
+  ],
+  "database": {
+    "db_name": "app_d3413d515aaa585e7bf3cf16",
+    "collections": ["chat_sessions", "knowledge_documents"],
+    "schema": {
+      "chat_sessions": {
+        "fields": ["title", "messages", "summary_requested", "summary_sent_at"],
+        "description": "Chat sessions between users and the Knowledge Chat Agent"
+      },
+      "knowledge_documents": {
+        "fields": ["title", "content", "status", "tags"],
+        "description": "Knowledge base documents managed by admin users"
+      }
+    }
+  },
+  "workflow": {
+    "nodes": ["input_node", "knowledge_chat_agent", "chat_summary_email_agent", "output_node"],
+    "edges": [
+      {"source": "input_node", "target": "knowledge_chat_agent"},
+      {"source": "knowledge_chat_agent", "target": "chat_summary_email_agent"},
+      {"source": "chat_summary_email_agent", "target": "output_node"}
+    ]
+  }
+}
